@@ -1,0 +1,899 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "Admin123"
+    },
+    {
+      "email": "admin@gmail.com",
+      "password": "$2a$10$ezhG2CyMqLkETJmr0XSedO4q0yL2XNiWA6jDm8SgpQmreeTl7HNO.",
+      "id": 2
+    },
+    {
+      "email": "test_user@test.com",
+      "password": "$2a$10$jH5da7Jm7JK5nmAfrDU71O2AKSgRsPKihdLRK4jqLYi9xScHLRIhO",
+      "id": 3
+    },
+    {
+      "email": "test_user2@test.com",
+      "password": "$2a$10$Jp3yYEzWfOMA486oxPXbmODuERj0tMKRsRyoUg8vAydyKI1gWAq/u",
+      "id": 4
+    },
+    {
+      "email": "demo@vuestyle.com",
+      "password": "$2a$10$kKGufTGsNtONvaod2qYTje0HjLpbe9BjUBkOecxWyHd8ga/hsBrwO",
+      "id": 5
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "calzado"
+    },
+    {
+      "name": "Ropa Juvenil",
+      "id": 2
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "categoryId": 1,
+      "name": "Nike Zapatillas Air Force 1 '07 para hombre",
+      "brand": "Nike",
+      "description": "Zapatillas de baloncesto estilo retro con amortiguacion, materiales 100% poliester, suela de caucho para maximo agarre.",
+      "price": 624.5,
+      "currency": "BOB",
+      "discount": 15,
+      "old_price": 734.71,
+      "rating": 4.6,
+      "reviews": 9576,
+      "colors": [
+        "Blanco",
+        "Negro",
+        "Triple Blanco",
+        "Blanco/Negro"
+      ],
+      "sizes": [
+        "7",
+        "7.5",
+        "8",
+        "8.5",
+        "9",
+        "9.5",
+        "10",
+        "10.5",
+        "11",
+        "11.5",
+        "12",
+        "13"
+      ],
+      "material": "100% poliester",
+      "sole": "Caucho",
+      "origin": "Importado",
+      "features": [
+        "Zapatos de baloncesto",
+        "Estilo retro",
+        "Amortiguacion",
+        "Sin piel"
+      ],
+      "images": [
+        "https://m.media-amazon.com/images/I/618FhFPg8+L._AC_SX625_.jpg",
+        "https://m.media-amazon.com/images/I/71qL9cJh-SL._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/61JJee52mrL._AC_SX575_.jpg"
+      ]
+    },
+    {
+      "id": 2,
+      "categoryId": 1,
+      "name": "Nike Court Vision Low Next Nature para hombre",
+      "brand": "Nike",
+      "description": "Enamorado del aspecto clasico del baloncesto de los 80, con al menos 20% de materiales reciclados. Diseno inspirado en zapatos de baloncesto de mediados de los 80.",
+      "price": 589.48,
+      "currency": "BOB",
+      "discount": 5,
+      "old_price": 620.5,
+      "rating": 4.4,
+      "reviews": 8804,
+      "colors": [
+        "Negro/Negro/Negro",
+        "Negro",
+        "Polvo de foton/antracita/blanco cumbre",
+        "Blanco/Negro/Blanco",
+        "Blanco/Oliva Mediana",
+        "Blanco/Blanco/Blanco",
+        "Punta de lapiz/Blanco",
+        "Team Crimson/White"
+      ],
+      "sizes": [
+        "7",
+        "7.5",
+        "8",
+        "8.5",
+        "9",
+        "9.5",
+        "10",
+        "10.5",
+        "11",
+        "11.5",
+        "12"
+      ],
+      "weight": "1 Libra",
+      "ideal_for": "Ropa deportiva",
+      "cushion": "Suela completa",
+      "features": [
+        "Fabricado con al menos 20% de materiales reciclados",
+        "Diseno inspirado en baloncesto de los 80",
+        "Cuello acolchado de corte bajo",
+        "Perforaciones para comodidad y transpirabilidad",
+        "Superposiciones cosidas"
+      ],
+      "images": [
+        "https://m.media-amazon.com/images/I/61ASywrkNwL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/61b3BtLDDGL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/81624HvqmuL._AC_SX679_.jpg"
+      ]
+    },
+    {
+      "id": 3,
+      "categoryId": 1,
+      "name": "Nike ZOOM Air Force 1 Low Supreme para hombre",
+      "brand": "Nike",
+      "description": "Diseno atemporal con acabado lujoso y detalles premium. La comodidad se encuentra con la longevidad, disenada para uso durante todo el dia. Icono cultural de la calle.",
+      "price": 1140.35,
+      "currency": "BOB",
+      "discount": 10,
+      "old_price": 1267.05,
+      "rating": 4.4,
+      "reviews": 36,
+      "colors": [
+        "Blanco/Blanco",
+        "Negro/Negro"
+      ],
+      "sizes": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "11.5",
+        "12",
+        "13"
+      ],
+      "sole": "Caucho",
+      "exterior": "Cuero",
+      "interior": "Leather",
+      "closure": "Cordones",
+      "features": [
+        "Diseno atemporal",
+        "Acabado lujoso con detalles premium",
+        "Comodidad y longevidad",
+        "Estilo versatil",
+        "Icono cultural sneaker"
+      ],
+      "images": [
+        "https://m.media-amazon.com/images/I/51dm6loN4lL._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/51G6jNZnYWL._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/51hbW-54nFL._AC_SY575_.jpg"
+      ]
+    },
+    {
+      "id": 4,
+      "categoryId": 1,
+      "name": "Nike Air Force 1 Mid (TD) - Nino Pequeno",
+      "brand": "Nike",
+      "description": "Nike Air Force 1 para ninos pequenos, 100% cuero, suela de poliuretano. Disponible en multiples colores para los mas pequenos.",
+      "price": 485.9,
+      "currency": "BOB",
+      "discount": 8,
+      "old_price": 528.15,
+      "rating": 4.5,
+      "reviews": 1067,
+      "colors": [
+        "Blanco",
+        "Whiteblackog",
+        "Negro/Negro",
+        "Negro/Negro/Negro",
+        "Blanco y plateado",
+        "Tinte azul/blanco/morado discoteca/polar",
+        "Photon Dust Team Rojo",
+        "Muneca Blanca Blanca",
+        "Blanco/azul fotografico claro/azul real profundo",
+        "Negro/Blanco",
+        "Gris Lobo Gris Summit Blanco",
+        "Blanco/Blanco/Blanco-blanco",
+        "Trigo/Trigo/Goma Marron Claro",
+        "Blanco Noble Rojo Blanco",
+        "Blanco Azul Real Gum Amarillo",
+        "Resplandor blanco/verde"
+      ],
+      "sizes": [
+        "1C",
+        "1.5C",
+        "2C",
+        "2.5C",
+        "3C",
+        "4C",
+        "5C",
+        "6C",
+        "7C",
+        "8C",
+        "9C",
+        "10C"
+      ],
+      "material": "100% cuero",
+      "sole": "Poliuretano",
+      "exterior": "Cuero",
+      "closure": "Cordones",
+      "category": "Nino Pequeno",
+      "features": [
+        "NIKE",
+        "FUERZA 1 MID (TD)",
+        "Diseno clasico"
+      ],
+      "images": [
+        "https://m.media-amazon.com/images/I/61obWjfgEzL._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/71qUOd7FT1L._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/61uho5mx33L._AC_SY575_.jpg"
+      ]
+    },
+    {
+      "id": 5,
+      "categoryId": 1,
+      "name": "Nike Air Force 1 - Big Kids (Nino Grande)",
+      "brand": "Nike",
+      "description": "Zapatillas de baloncesto estilo retro con amortiguacion para ninos grandes. 100% poliester, suela de caucho, sin piel.",
+      "price": 558.75,
+      "currency": "BOB",
+      "discount": 12,
+      "old_price": 634.95,
+      "rating": 4.6,
+      "reviews": 3595,
+      "colors": [
+        "Negro/Blanco",
+        "Blanco/Blanco",
+        "Negro/Negro"
+      ],
+      "sizes": [
+        "3.5Y",
+        "4Y",
+        "4.5Y",
+        "5Y",
+        "5.5Y",
+        "6Y",
+        "6.5Y",
+        "7Y"
+      ],
+      "material": "100% poliester",
+      "sole": "Caucho",
+      "origin": "Importado",
+      "features": [
+        "Zapatos de baloncesto",
+        "Estilo retro",
+        "Amortiguacion",
+        "Sin piel"
+      ],
+      "images": [
+        "https://m.media-amazon.com/images/I/51R8AifNYUL._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/51RWZ7A0DwL._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/51J1ZWAQPpL._AC_SY575_.jpg"
+      ]
+    },
+    {
+      "id": 6,
+      "categoryId": 1,
+      "name": "Nike Air Force 1 '07 LV8 para hombre",
+      "brand": "Nike",
+      "description": "Cuello de corte bajo y acolchado que se ve elegante y se siente comodo. Suela de goma con circulos de pivote de aros tradicionales para traccion y durabilidad.",
+      "price": 695.2,
+      "currency": "BOB",
+      "discount": 18,
+      "old_price": 847.8,
+      "rating": 4.7,
+      "reviews": 1654,
+      "colors": [
+        "Negro/Goma Marron Claro/Blanco Summit",
+        "Blanco/Negro",
+        "Triple Blanco",
+        "Negro/Rojo"
+      ],
+      "sizes": [
+        "6",
+        "6.5",
+        "7",
+        "7.5",
+        "8",
+        "8.5",
+        "9",
+        "9.5",
+        "10",
+        "10.5",
+        "11",
+        "11.5",
+        "12",
+        "13"
+      ],
+      "style": "FQ8714-004",
+      "origin": "Imported",
+      "sole": "Caucho",
+      "exterior": "Lona envejecida y cuero al diseno de la suela",
+      "closure": "Cordones",
+      "features": [
+        "Cuello de corte bajo",
+        "Suela de goma con circulos de pivote",
+        "Cuello acolchado elegante y comodo",
+        "Traccion y durabilidad"
+      ],
+      "images": [
+        "https://m.media-amazon.com/images/I/5132+wizSoL._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/61IPph6TQgL._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/61+xKg1X0lL._AC_SY575_.jpg"
+      ]
+    },
+    {
+      "id": 7,
+      "categoryId": 1,
+      "name": "Nike Air Force 1 '07 para mujer",
+      "brand": "Nike",
+      "description": "Zapatillas estilo baloncesto con detalles de impacto sobresalientes y acolchado de aire Nike. Diseno clasico adaptado para mujeres.",
+      "price": 672.4,
+      "currency": "BOB",
+      "discount": 15,
+      "old_price": 791.06,
+      "rating": 4.6,
+      "reviews": 3099,
+      "colors": [
+        "Blanco/Negro",
+        "Triple Blanco",
+        "Negro/Negro",
+        "Rosa/Blanco",
+        "Azul/Blanco"
+      ],
+      "sizes": [
+        "5",
+        "5.5",
+        "6",
+        "6.5",
+        "7",
+        "7.5",
+        "8",
+        "8.5",
+        "9",
+        "9.5",
+        "10",
+        "10.5",
+        "11"
+      ],
+      "sole": "Caucho",
+      "exterior": "Cuero",
+      "closure": "Sin cierre",
+      "gender": "Mujer",
+      "features": [
+        "Zapatos estilo baloncesto",
+        "Detalles de impacto sobresalientes",
+        "Nike Acolchado de aire",
+        "Diseno clasico para mujer"
+      ],
+      "images": [
+        "https://m.media-amazon.com/images/I/610g3QygS9L._AC_SY625_.jpg",
+        "https://m.media-amazon.com/images/I/51b4A6o1VTL._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/715OiECRn0L._AC_SY575_.jpg"
+      ]
+    },
+    {
+      "id": 8,
+      "categoryId": 1,
+      "name": "Nike Dunk Low Retro para hombre",
+      "brand": "Nike",
+      "description": "Zapatos de skate con diseno ligero y estilo retro. Material sintetico y goma, suela de caucho para maxima durabilidad.",
+      "price": 643.45,
+      "currency": "BOB",
+      "discount": 11,
+      "old_price": 725.8,
+      "rating": 4.7,
+      "reviews": 371,
+      "popular": "200+ comprados el mes pasado",
+      "colors": [
+        "Negro/Blanco",
+        "Panda",
+        "Retro High",
+        "University Red"
+      ],
+      "sizes": [
+        "6",
+        "6.5",
+        "7",
+        "7.5",
+        "8",
+        "8.5",
+        "9",
+        "9.5",
+        "10",
+        "10.5",
+        "11",
+        "11.5",
+        "12",
+        "13"
+      ],
+      "material": "Sintetico y goma",
+      "sole": "Caucho",
+      "exterior": "Sintetico",
+      "origin": "Hecho en EE. UU. o importado",
+      "features": [
+        "Zapatos de skate",
+        "Diseno ligero",
+        "Estilo retro",
+        "Suela de caucho duradera"
+      ],
+      "images": [
+        "https://m.media-amazon.com/images/I/61J6jXUA7YL._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/71Y8IlbaE3L._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/61vjCTQtm+L._AC_SY575_.jpg"
+      ]
+    },
+    {
+      "id": 9,
+      "categoryId": 1,
+      "name": "Nike Air Force 1 '07 LV8 Basketball - Blanco/Antracita",
+      "brand": "Nike",
+      "description": "Tenis de baloncesto con cuello de corte bajo acolchado, suela de goma con aros tradicionales para traccion y durabilidad.",
+      "price": 718.3,
+      "currency": "BOB",
+      "discount": 12,
+      "old_price": 816.25,
+      "rating": 4.5,
+      "reviews": 12,
+      "style": "HM9483-101",
+      "colors": [
+        "Blanco/Antracita",
+        "Negro/Blanco"
+      ],
+      "sizes": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "sole": "Caucho",
+      "exterior": "Lona envejecida y cuero al diseno de la suela",
+      "interior": "Poliester",
+      "origin": "Importado",
+      "features": [
+        "Cuello de corte bajo",
+        "Suela de goma con aros tradicionales",
+        "Cuello acolchado elegante y comodo",
+        "Traccion y durabilidad mejoradas"
+      ],
+      "images": [
+        "https://m.media-amazon.com/images/I/61HKBgM+pAL._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/81h3DLs-luL._AC_SX575_.jpg",
+        "https://m.media-amazon.com/images/I/81oFuMlrXfL._AC_SX575_.jpg"
+      ]
+    },
+    {
+      "id": 10,
+      "categoryId": 1,
+      "name": "Nike Men's Air Force 1 React Basketball Shoe - Gris Humo",
+      "brand": "Nike",
+      "description": "Zapatos de baloncesto 100% autenticos con suela de caucho, material exterior de ante y cierre con cordones.",
+      "price": 1189.2,
+      "currency": "BOB",
+      "discount": 8,
+      "old_price": 1292.61,
+      "rating": 4.6,
+      "reviews": 363,
+      "colors": [
+        "Gris humo claro/gris humo claro",
+        "Negro/Rojo/Azul",
+        "Picante Rojo-blanco",
+        "Groen",
+        "Summit Blanco/Azul Baltico",
+        "Negro Antracita Violeta Estrella Barely Volt",
+        "Blanco/Rush Naranja-blanco",
+        "Blanco",
+        "Platino blanco puro",
+        "Blanco Vela/Platino",
+        "Blanco Rosa Amarillo",
+        "Summit White White Blue Whisper",
+        "Rojo, negro, azul",
+        "Negro y blanco",
+        "Blanco, blanco, blanco",
+        "Blanco/Blanco/Menta Claro",
+        "Muli/Vela/Hielo lila"
+      ],
+      "sizes": [
+        "6",
+        "6.5",
+        "7",
+        "7.5",
+        "8",
+        "9",
+        "9.5",
+        "10",
+        "10.5",
+        "11",
+        "11.5",
+        "12",
+        "13",
+        "14",
+        "17"
+      ],
+      "sole": "Caucho",
+      "exterior": "Ante",
+      "closure": "Cordones",
+      "water_resistance": "No resistente al agua",
+      "authentic": true,
+      "features": [
+        "100% autenticos",
+        "Material de ante premium",
+        "Suela de caucho",
+        "Multiples opciones de color"
+      ],
+      "images": [
+        "https://m.media-amazon.com/images/I/61BWcTXBIwL._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/61darzfvwML._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/61OJyIOuy8L._AC_SY575_.jpg"
+      ]
+    },
+    {
+      "id": 11,
+      "categoryId": 1,
+      "name": "Nike Men's Air Force 1 React Basketball Shoe - Negro/Rojo/Azul",
+      "brand": "Nike",
+      "description": "Zapatos de baloncesto 100% autenticos con suela de caucho, material exterior de ante y cierre con cordones.",
+      "price": 552.8,
+      "currency": "BOB",
+      "discount": 15,
+      "old_price": 650.35,
+      "rating": 4.6,
+      "reviews": 363,
+      "colors": [
+        "Negro/Rojo/Azul",
+        "Gris humo claro",
+        "Summit Blanco/Azul Baltico"
+      ],
+      "sizes": [
+        "6",
+        "6.5",
+        "7.5",
+        "8",
+        "9",
+        "9.5",
+        "10",
+        "10.5",
+        "11",
+        "11.5",
+        "12"
+      ],
+      "sole": "Caucho",
+      "exterior": "Ante",
+      "closure": "Cordones",
+      "water_resistance": "No resistente al agua",
+      "authentic": true,
+      "features": [
+        "100% autenticos",
+        "Material de ante",
+        "Diseno multicolor"
+      ],
+      "images": [
+        "https://m.media-amazon.com/images/I/61k4XhW4RkL._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/61dP1Tyk-1L._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/61-kzllAzxL._AC_SY575_.jpg"
+      ]
+    },
+    {
+      "id": 12,
+      "categoryId": 1,
+      "name": "Nike Men's Air Force 1 React Basketball Shoe - Picante Rojo",
+      "brand": "Nike",
+      "description": "Zapatos de baloncesto 100% autenticos con suela de caucho, material exterior de ante y cierre con cordones.",
+      "price": 615.15,
+      "currency": "BOB",
+      "discount": 12,
+      "old_price": 698.81,
+      "rating": 4.6,
+      "reviews": 363,
+      "colors": [
+        "Picante Rojo-blanco",
+        "Negro/Rojo/Azul",
+        "Blanco"
+      ],
+      "sizes": [
+        "6",
+        "6.5",
+        "7.5",
+        "8",
+        "9",
+        "9.5",
+        "10",
+        "10.5",
+        "11",
+        "11.5",
+        "12"
+      ],
+      "sole": "Caucho",
+      "exterior": "Ante",
+      "closure": "Cordones",
+      "water_resistance": "No resistente al agua",
+      "authentic": true,
+      "features": [
+        "100% autenticos",
+        "Material de ante premium",
+        "Diseno llamativo"
+      ],
+      "images": [
+        "https://m.media-amazon.com/images/I/61DyRYzWAfL._AC_SX575_.jpg",
+        "https://m.media-amazon.com/images/I/71TGagLZW4L._AC_SX575_.jpg",
+        "https://m.media-amazon.com/images/I/71VWuWoduSL._AC_SX575_.jpg"
+      ]
+    },
+    {
+      "id": 13,
+      "categoryId": 1,
+      "name": "Nike Men's Air Force 1 React - Summit White Blue Whisper",
+      "brand": "Nike",
+      "description": "Zapatos de baloncesto 100% autenticos con suela de caucho, material exterior de ante y cierre con cordones.",
+      "price": 615.15,
+      "currency": "BOB",
+      "discount": 10,
+      "old_price": 683.5,
+      "rating": 4.6,
+      "reviews": 363,
+      "colors": [
+        "Summit White White Blue Whisper",
+        "Blanco Rosa Amarillo",
+        "Blanco/Blanco/Menta Claro"
+      ],
+      "sizes": [
+        "6",
+        "6.5",
+        "7.5",
+        "8",
+        "9",
+        "9.5",
+        "10",
+        "10.5",
+        "11",
+        "11.5",
+        "12",
+        "14"
+      ],
+      "sole": "Caucho",
+      "exterior": "Ante",
+      "closure": "Cordones",
+      "water_resistance": "No resistente al agua",
+      "authentic": true,
+      "features": [
+        "100% autenticos",
+        "Colores sutiles",
+        "Material de ante"
+      ],
+      "images": [
+        "https://m.media-amazon.com/images/I/51tG2IOcEZL._AC_SX575_.jpg",
+        "https://m.media-amazon.com/images/I/61LwGd+x2OL._AC_SX575_.jpg",
+        "https://m.media-amazon.com/images/I/61RGuhqMaDL._AC_SX575_.jpg"
+      ]
+    },
+    {
+      "id": 14,
+      "categoryId": 1,
+      "name": "Nike Men's Air Force 1 React - Summit Blanco/Azul Baltico",
+      "brand": "Nike",
+      "description": "Zapatos de baloncesto 100% autenticos con suela de caucho, material exterior de ante y cierre con cordones.",
+      "price": 615.15,
+      "currency": "BOB",
+      "discount": 10,
+      "old_price": 683.5,
+      "rating": 4.6,
+      "reviews": 363,
+      "colors": [
+        "Summit Blanco/Azul Baltico",
+        "Negro Antracita Violeta Estrella",
+        "Groen"
+      ],
+      "sizes": [
+        "6",
+        "6.5",
+        "7.5",
+        "8",
+        "9",
+        "9.5",
+        "10",
+        "10.5",
+        "11",
+        "11.5",
+        "12"
+      ],
+      "sole": "Caucho",
+      "exterior": "Ante",
+      "closure": "Cordones",
+      "water_resistance": "No resistente al agua",
+      "authentic": true,
+      "features": [
+        "100% autenticos",
+        "Diseno elegante",
+        "Colores premium"
+      ],
+      "images": [
+        "https://m.media-amazon.com/images/I/51tHq9SQWRL._AC_SX575_.jpg",
+        "https://m.media-amazon.com/images/I/61h7KqBD2ML._AC_SX575_.jpg",
+        "https://m.media-amazon.com/images/I/61ktakKHajL._AC_SX575_.jpg"
+      ]
+    },
+    {
+      "id": 15,
+      "categoryId": 1,
+      "name": "Nike Men's Air Force 1 React - Blanco/Rush Naranja",
+      "brand": "Nike",
+      "description": "Zapatos de baloncesto 100% autenticos con suela de caucho, material exterior de ante y cierre con cordones.",
+      "price": 615.15,
+      "currency": "BOB",
+      "discount": 10,
+      "old_price": 683.5,
+      "rating": 4.6,
+      "reviews": 363,
+      "colors": [
+        "Blanco/Rush Naranja-blanco",
+        "Blanco",
+        "Platino blanco puro"
+      ],
+      "sizes": [
+        "6",
+        "6.5",
+        "7.5",
+        "8",
+        "9",
+        "9.5",
+        "10",
+        "10.5",
+        "11",
+        "11.5",
+        "12"
+      ],
+      "sole": "Caucho",
+      "exterior": "Ante",
+      "closure": "Cordones",
+      "water_resistance": "No resistente al agua",
+      "authentic": true,
+      "features": [
+        "100% autenticos",
+        "Colores vibrantes",
+        "Material premium"
+      ],
+      "images": [
+        "https://m.media-amazon.com/images/I/511+TfOOujL._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/51LKkTFVSKL._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/61k4TrmpyvL._AC_SY575_.jpg"
+      ]
+    },
+    {
+      "id": 16,
+      "categoryId": 1,
+      "name": "Nike Court Vision Low para hombre - Vela/Borgona Crush",
+      "brand": "Nike",
+      "description": "El estilo de baloncesto de los 80 se une a la cultura actual. Diseno inspirado en los tenis de baloncesto de la vieja escuela con suela de goma clasica.",
+      "price": 552.8,
+      "currency": "BOB",
+      "discount": 15,
+      "old_price": 650.35,
+      "rating": 4.6,
+      "reviews": 1091,
+      "colors": [
+        "Vela/Borgona Crush/Caqui Claro",
+        "Gris Niebla/Negro/Blanco",
+        "Vela/Gris Humo Claro/Marron Orewood Claro/Blanco",
+        "Vela/Azul marino de medianoche-guma marron claro",
+        "Blanco/Negro",
+        "Caqui/Sequoia/Gum Marron Medio",
+        "Blanco (Pure Platinum/White)",
+        "Vela/Fogata Naranja/Gum Marron Medio"
+      ],
+      "sizes": [
+        "6",
+        "6.5",
+        "7",
+        "7.5",
+        "8",
+        "8.5",
+        "9",
+        "9.5",
+        "10",
+        "10.5",
+        "11",
+        "11.5",
+        "12",
+        "13"
+      ],
+      "weight": "13 Onzas",
+      "ideal_for": "Casual diario",
+      "cushion": "Breathable",
+      "features": [
+        "Estilo de baloncesto de los 80",
+        "Parte superior de cuero real y sintetico",
+        "Suela de goma para durabilidad y traccion",
+        "Perforaciones para transpirabilidad",
+        "Diseno inspirado en siluetas iconicas del pasado"
+      ],
+      "images": [
+        "https://m.media-amazon.com/images/I/61FmGGwpLoL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/7160NiR5qBL._AC_SX569_.jpg",
+        "https://m.media-amazon.com/images/I/61Km3GKxq+L._AC_SX569_.jpg"
+      ]
+    },
+    {
+      "name": "Nike Zapatillas Air Force 2 '07 para hombre",
+      "price": 624.5,
+      "categoryId": 1,
+      "id": 17
+    },
+    {
+      "id": 18,
+      "categoryId": 1,
+      "name": "Adidas Samba Calzado para Interiores Unisex-Adultos",
+      "brand": "Adidas",
+      "description": "Zapatillas de fútbol de alto rendimiento para jugar en superficies interiores. Parte superior de cuero con superposiciones de gamuza para mayor comodidad y tacto suave. Forro sintético para una sensación suave y cómoda. Suela de goma antideslizante especialmente diseñada para superficies interiores planas.",
+      "price": 656,
+      "currency": "BOB",
+      "discount": 3,
+      "old_price": 676.5,
+      "rating": 4.5,
+      "reviews": 3723,
+      "bestseller_rank": "#1 más vendido en Zapatos de Fútbol para Hombre",
+      "colors": [
+        "Blanco/Negro/Vivid Red",
+        "Negro",
+        "Blanco"
+      ],
+      "sizes": [
+        "5M/4H",
+        "5.5M/4.5H",
+        "6M/5H",
+        "6.5M/5.5H",
+        "7M/6H",
+        "7.5M/6.5H",
+        "8M/7H",
+        "8.5M/7.5H",
+        "9M/8H",
+        "9.5M/8.5H",
+        "10M/9H",
+        "10.5M/9.5H",
+        "11M/10H",
+        "11.5M/10.5H",
+        "12M/11H",
+        "13M/12H",
+        "14M/13H"
+      ],
+      "material": "Cuero con superposiciones de gamuza",
+      "sole": "Caucho antideslizante para interiores",
+      "origin": "Imported",
+      "features": [
+        "Zapatillas de fútbol para superficies interiores",
+        "Parte superior de cuero con superposiciones de gamuza",
+        "Forro sintético suave y cómodo",
+        "Suela de goma antideslizante para interiores",
+        "Talla unisex: mujer elige 1 a 1.5 tallas menos"
+      ],
+      "images": [
+        "https://m.media-amazon.com/images/I/716XjP47jKL._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/71K8Tp-NjML._AC_SY575_.jpg",
+        "https://m.media-amazon.com/images/I/71DwFRMxMpL._AC_SY575_.jpg"
+      ]
+    },
+    {
+      "name": "adidas Men's Samba OG Sneakers",
+      "price": 154,
+      "categoryId": 1,
+      "brand": "Adidas",
+      "description": "Puntera de ante en forma de\nForro de piel sintética\nSuela de goma que no deja marcas para superficies interiores",
+      "discount": 10,
+      "images": [
+        "https://m.media-amazon.com/images/I/61Srzs4hP8L._AC_SY575_.jpg ,https://m.media-amazon.com/images/I/61OZx6a0btL._AC_SY575_.jpg"
+      ],
+      "id": 19
+    }
+  ]
+}
