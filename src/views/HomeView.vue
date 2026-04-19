@@ -77,6 +77,11 @@ function toggleWishlist(id) {
   wishlist.value = s
 }
 
+function clearStoreFilters() {
+  selectedCategory.value = ''
+  search.value = ''
+}
+
 // ── Buy Now micro-animation ────────────────────────────────
 const buyingId = ref(null)
 function buyNow(product) {
@@ -143,8 +148,30 @@ onMounted(loadStore)
 
     <!-- ══ Hero Carousel ══════════════════════════════════════ -->
     <section class="hero-banner">
+      <template v-if="loading">
+        <div class="hero-content" aria-hidden="true">
+          <div class="skeleton-line" style="width: 180px"></div>
+          <div class="skeleton-line" style="height: 40px; width: 82%"></div>
+          <div class="skeleton-line" style="width: 55%"></div>
+          <div class="skeleton-line" style="width: 72%"></div>
+          <div class="hero-actions">
+            <div class="skeleton-line" style="height: 44px; width: 170px"></div>
+            <div class="skeleton-line" style="height: 44px; width: 170px"></div>
+          </div>
+        </div>
+        <div class="hero-image-wrap" aria-hidden="true">
+          <div class="skeleton-block" style="width: 100%; max-width: 520px; height: 260px"></div>
+        </div>
+      </template>
+
+      <template v-else>
       <div class="hero-content">
-        <p class="kicker"><span class="kicker-pill">⭐ Nueva colección 2026</span></p>
+        <p class="kicker">
+          <span class="kicker-pill">
+            <AppIcon name="star" :size="12" />
+            Nueva colección 2026
+          </span>
+        </p>
         <h1 class="hero-title">{{ featuredProduct?.name || 'Moda de temporada' }}</h1>
         <p class="hero-sub">{{ featuredProduct?.brand || 'Los mejores estilos al mejor precio' }}</p>
 
@@ -157,12 +184,15 @@ onMounted(loadStore)
 
         <!-- Urgencia -->
         <div v-if="featuredProduct" class="hero-urgency">
-          <span class="urgency-tag stock">⏳ Solo quedan {{ stockLeft(featuredProduct) }}</span>
+          <span class="urgency-tag stock">
+            <AppIcon name="box" :size="12" />
+            Solo quedan {{ stockLeft(featuredProduct) }}
+          </span>
         </div>
 
         <!-- Rating -->
         <div v-if="featuredProduct" class="hero-rating">
-          <span class="stars">⭐</span>
+          <span class="stars"><AppIcon name="star" :size="14" /></span>
           <span class="rating-val">{{ getProductRating(featuredProduct.id).stars }}</span>
           <span class="rating-count">({{ getProductRating(featuredProduct.id).reviews }} reviews)</span>
         </div>
@@ -212,6 +242,7 @@ onMounted(loadStore)
           <span class="hero-price-val">OFF</span>
         </div>
       </div>
+      </template>
     </section>
 
     <!-- ══ Trust Bar ═════════════════════════════════════════ -->
@@ -250,12 +281,27 @@ onMounted(loadStore)
     </div>
 
     <!-- Ofertas del Dia -->
-    <section v-if="offerProducts.length" class="flash-section">
+    <section v-if="loading || offerProducts.length" class="flash-section">
       <div class="section-header">
-        <h2 class="section-title"><span class="title-icon">🔥</span> Ofertas del día</h2>
+        <h2 class="section-title">
+          <span class="title-icon"><AppIcon name="save" :size="16" /></span>
+          Ofertas del día
+        </h2>
         <span class="section-sub">Solo por tiempo limitado</span>
       </div>
-      <div class="flash-row">
+
+      <div v-if="loading" class="flash-row" aria-hidden="true">
+        <article v-for="n in 4" :key="`flash-sk-${n}`" class="flash-card skeleton-card">
+          <div class="flash-card-img skeleton-block"></div>
+          <div class="flash-card-body">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line short"></div>
+            <div class="skeleton-line" style="width: 48%"></div>
+          </div>
+        </article>
+      </div>
+
+      <div v-else class="flash-row">
         <article
           v-for="product in offerProducts"
           :key="product.id"
@@ -272,7 +318,10 @@ onMounted(loadStore)
               <span class="flash-now">BOB {{ Number(product.price).toFixed(0) }}</span>
               <s class="flash-old">BOB {{ product.discount ? (Number(product.price) / (1 - product.discount / 100)).toFixed(0) : (Number(product.price) * 1.25).toFixed(0) }}</s>
             </div>
-            <p class="flash-stock">⏳ {{ stockLeft(product) }} unidades</p>
+            <p class="flash-stock">
+              <AppIcon name="box" :size="12" />
+              {{ stockLeft(product) }} unidades
+            </p>
           </div>
         </article>
       </div>
@@ -321,7 +370,16 @@ onMounted(loadStore)
         </div>
       </div>
 
-      <p v-if="loading" class="loading-txt">Cargando catálogo...</p>
+      <div v-if="loading" class="product-grid" aria-hidden="true">
+        <article v-for="n in 6" :key="`sk-${n}`" class="product-card skeleton-card">
+          <div class="product-card-img skeleton-block"></div>
+          <div class="product-card-body">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line short"></div>
+            <div class="skeleton-line"></div>
+          </div>
+        </article>
+      </div>
       <p v-if="error" class="error-txt">{{ error }}</p>
 
       <div v-if="!loading" class="product-grid">
@@ -365,15 +423,29 @@ onMounted(loadStore)
         </article>
       </div>
 
-      <p v-if="!loading && filteredProducts.length === 0" class="empty-txt">
-        No se encontraron productos para esa búsqueda.
-      </p>
+      <div v-if="!loading && filteredProducts.length === 0" class="empty-state">
+        <h3>Sin resultados</h3>
+        <p>No encontramos productos con esos filtros. Prueba limpiar y volver a buscar.</p>
+        <div class="actions">
+          <button type="button" @click="clearStoreFilters">
+            <AppIcon name="reset" :size="14" />
+            Limpiar filtros
+          </button>
+          <button type="button" class="secondary" @click="router.push('/products')">
+            <AppIcon name="edit" :size="14" />
+            Ir al CRUD
+          </button>
+        </div>
+      </div>
     </section>
 
     <!-- Mas Vendidos -->
     <section v-if="bestsellers.length" class="best-section">
       <div class="section-header">
-        <h2 class="section-title"><span class="title-icon">⭐</span> Más vendidos</h2>
+        <h2 class="section-title">
+          <span class="title-icon"><AppIcon name="star" :size="16" /></span>
+          Más vendidos
+        </h2>
         <span class="section-sub">Los favoritos de nuestros clientes</span>
       </div>
       <div class="best-list">
@@ -404,7 +476,7 @@ onMounted(loadStore)
             <span class="logo-badge">VS</span>
             <span class="logo-text">VueStyle</span>
           </div>
-          <p class="footer-desc">Tu tienda de moda online construida con Vue 3 + Vite. Demo de proyecto final.</p>
+          <p class="footer-desc">Tu tienda de moda online construida con Vue 3 + Vite. </p>
         </div>
         <div>
           <p class="footer-heading">Tienda</p>
@@ -426,9 +498,9 @@ onMounted(loadStore)
         </div>
         <div>
           <p class="footer-heading">Contacto</p>
-          <p class="footer-contact"><AppIcon name="phone" :size="14" /> +591 777 000 123</p>
-          <p class="footer-contact"><AppIcon name="mail" :size="14" /> hola@vuestyle.bo</p>
-          <p class="footer-contact"><AppIcon name="mapPin" :size="14" /> La Paz, Bolivia</p>
+          <p class="footer-contact"><AppIcon name="phone" :size="14" /> +591 702 52 765</p>
+          <p class="footer-contact"><AppIcon name="mail" :size="14" /> fernando.fa671@gmail.com</p>
+          <p class="footer-contact"><AppIcon name="mapPin" :size="14" /> Santa Cruz, Bolivia</p>
         </div>
       </div>
       <div class="footer-bottom">

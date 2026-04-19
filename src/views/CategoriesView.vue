@@ -4,6 +4,7 @@ import AppIcon from '../components/ui/AppIcon.vue'
 import CategoryForm from '../components/forms/CategoryForm.vue'
 import CategoriesTable from '../components/tables/CategoriesTable.vue'
 import categoryService from '../services/categoryService'
+import productService from '../services/productService'
 import { validateCategoryName } from '../utils/validators'
 
 const categories = ref([])
@@ -22,6 +23,8 @@ const filteredCategories = computed(() => {
     item.name.toLowerCase().includes(search.value.toLowerCase())
   )
 })
+
+const hasActiveSearch = computed(() => Boolean(search.value.trim()))
 
 async function loadCategories() {
   loading.value = true
@@ -44,6 +47,19 @@ function resetForm() {
   editingId.value = null
   form.name = ''
   formError.value = ''
+}
+
+function clearSearch() {
+  search.value = ''
+}
+
+function startNewCategory() {
+  resetForm()
+  clearSearch()
+  requestAnimationFrame(() => {
+    const firstInput = document.querySelector('.form-grid input')
+    if (firstInput) firstInput.focus()
+  })
 }
 
 async function submit(payload) {
@@ -86,6 +102,14 @@ async function remove(id) {
   if (!confirm('Deseas eliminar esta categoria?')) return
 
   try {
+    const products = await productService.getAll()
+    const hasRelatedProducts = products.some((product) => String(product.categoryId) === String(id))
+
+    if (hasRelatedProducts) {
+      error.value = 'No se puede eliminar: esta categoria tiene productos asociados.'
+      return
+    }
+
     await categoryService.remove(id)
     await loadCategories()
   } catch (err) {
@@ -116,11 +140,32 @@ onMounted(loadCategories)
       <input v-model="search" placeholder="Escribe para filtrar" />
     </label>
 
-    <p v-if="loading">Cargando...</p>
+    <div v-if="loading" class="table-skeleton" aria-hidden="true">
+      <div class="skeleton-line"></div>
+      <div class="skeleton-line"></div>
+      <div class="skeleton-line"></div>
+    </div>
     <p v-if="error" style="color: #b91c1c">{{ error }}</p>
 
-    <div v-if="!loading" style="margin-top: 1rem">
+    <div v-if="!loading && filteredCategories.length" style="margin-top: 1rem">
       <CategoriesTable :rows="filteredCategories" @edit="startEdit" @remove="remove" />
+    </div>
+
+    <div v-if="!loading && !error && filteredCategories.length === 0" class="empty-state">
+      <h3>No hay categorías para mostrar</h3>
+      <p>
+        {{ hasActiveSearch ? 'No encontramos categorías con ese texto.' : 'Crea tu primera categoría para iniciar el catálogo.' }}
+      </p>
+      <div class="actions">
+        <button type="button" @click="startNewCategory">
+          <AppIcon name="plus" :size="14" />
+          Crear categoría
+        </button>
+        <button v-if="hasActiveSearch" type="button" class="secondary" @click="clearSearch">
+          <AppIcon name="reset" :size="14" />
+          Limpiar búsqueda
+        </button>
+      </div>
     </div>
   </section>
 </template>

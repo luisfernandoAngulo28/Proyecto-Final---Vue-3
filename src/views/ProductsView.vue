@@ -47,6 +47,8 @@ const filteredProducts = computed(() => {
   })
 })
 
+const hasActiveFilters = computed(() => Boolean(search.value.trim()) || Boolean(selectedCategory.value))
+
 function getCategoryName(categoryId) {
   const category = categories.value.find((cat) => String(cat.id) === String(categoryId))
   return category ? category.name : 'Sin categoria'
@@ -92,6 +94,20 @@ function resetForm() {
   formError.value = ''
 }
 
+function clearFilters() {
+  search.value = ''
+  selectedCategory.value = ''
+}
+
+function startNewProduct() {
+  resetForm()
+  clearFilters()
+  requestAnimationFrame(() => {
+    const firstInput = document.querySelector('.form-grid input')
+    if (firstInput) firstInput.focus()
+  })
+}
+
 async function submit(payload) {
   const validation = validateProduct(payload)
   if (validation) {
@@ -114,10 +130,10 @@ async function submit(payload) {
   try {
     if (editingId.value) {
       await productService.update(editingId.value, normalizedPayload)
-      showSuccess('✅ Producto actualizado con éxito')
+      showSuccess('Producto actualizado con éxito')
     } else {
       await productService.create(normalizedPayload)
-      showSuccess('✅ Producto creado con éxito')
+      showSuccess('Producto creado con éxito')
     }
 
     resetForm()
@@ -180,19 +196,44 @@ onMounted(loadData)
       </label>
     </div>
 
-    <p v-if="loading">Cargando...</p>
+    <div v-if="loading" class="table-skeleton" aria-hidden="true">
+      <div class="skeleton-line"></div>
+      <div class="skeleton-line"></div>
+      <div class="skeleton-line"></div>
+      <div class="skeleton-line"></div>
+    </div>
     <p v-if="error" style="color: #b91c1c">{{ error }}</p>
     <transition name="fade-toast">
-      <div v-if="successMessage" class="success-toast">{{ successMessage }}</div>
+      <div v-if="successMessage" class="success-toast">
+        <AppIcon name="save" :size="14" />
+        {{ successMessage }}
+      </div>
     </transition>
 
     <ProductsTable
-      v-if="!loading"
+      v-if="!loading && filteredProducts.length"
       :rows="filteredProducts"
       :resolve-category-name="getCategoryName"
       @detail="goToDetail"
       @edit="startEdit"
       @remove="remove"
     />
+
+    <div v-if="!loading && !error && filteredProducts.length === 0" class="empty-state">
+      <h3>No hay productos para mostrar</h3>
+      <p>
+        {{ hasActiveFilters ? 'No hay coincidencias con tus filtros actuales.' : 'Aún no tienes productos cargados.' }}
+      </p>
+      <div class="actions">
+        <button type="button" @click="startNewProduct">
+          <AppIcon name="plus" :size="14" />
+          Crear producto
+        </button>
+        <button v-if="hasActiveFilters" type="button" class="secondary" @click="clearFilters">
+          <AppIcon name="reset" :size="14" />
+          Limpiar filtros
+        </button>
+      </div>
+    </div>
   </section>
 </template>

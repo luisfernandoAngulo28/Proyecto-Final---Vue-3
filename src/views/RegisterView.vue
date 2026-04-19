@@ -1,36 +1,48 @@
 <script setup>
-import { reactive, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AppIcon from '../components/ui/AppIcon.vue'
 import authService from '../services/authService'
-import { validateEmail, validatePassword } from '../utils/validators'
+import { validateEmail, validatePasswordConfirmation, validatePasswordForRegister } from '../utils/validators'
 
 const router = useRouter()
 const form = reactive({
   email: '',
-  password: ''
+  password: '',
+  confirmPassword: ''
 })
 const error = ref('')
 const loading = ref(false)
 const showPassword = ref(false)
+const showConfirmPassword = ref(false)
+
+const visibleError = computed(() => error.value || realtimeError.value)
+
+const realtimeError = computed(() => {
+  if (!form.email && !form.password && !form.confirmPassword) return ''
+
+  const emailError = validateEmail(form.email)
+  if (emailError) return emailError
+
+  const passError = validatePasswordForRegister(form.password)
+  if (passError) return passError
+
+  return validatePasswordConfirmation(form.password, form.confirmPassword)
+})
 
 async function submit() {
-  const emailError = validateEmail(form.email)
-  if (emailError) {
-    error.value = emailError
-    return
-  }
-
-  const passError = validatePassword(form.password)
-  if (passError) {
-    error.value = passError
+  if (realtimeError.value) {
+    error.value = realtimeError.value
     return
   }
 
   error.value = ''
   loading.value = true
   try {
-    await authService.register(form)
+    await authService.register({
+      email: form.email.trim(),
+      password: form.password
+    })
     router.push('/dashboard')
   } catch (err) {
     error.value = err.response?.data?.message || 'No se pudo registrar. Intenta con otro email.'
@@ -89,16 +101,41 @@ async function submit() {
               <AppIcon :name="showPassword ? 'chart' : 'filter'" :size="16" />
             </button>
           </div>
-          <p class="helper-text">Mínimo 6 caracteres</p>
+          <p class="helper-text">Mínimo 6 caracteres, una mayúscula y un número</p>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label for="confirmPassword" class="form-label">
+            <AppIcon name="lock" :size="16" /> Confirmar contraseña
+          </label>
+          <div class="password-wrapper">
+            <input
+              id="confirmPassword"
+              v-model="form.confirmPassword"
+              :type="showConfirmPassword ? 'text' : 'password'"
+              class="form-input"
+              placeholder="•••••••••"
+              minlength="6"
+              required
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              @click="showConfirmPassword = !showConfirmPassword"
+            >
+              <AppIcon :name="showConfirmPassword ? 'chart' : 'filter'" :size="16" />
+            </button>
+          </div>
         </div>
 
         <!-- Error -->
-        <p v-if="error" class="error-message">
-          <AppIcon name="detail" :size="14" /> {{ error }}
+        <p v-if="visibleError" class="error-message" role="alert">
+          <AppIcon name="detail" :size="14" /> {{ visibleError }}
         </p>
 
         <!-- Submit -->
-        <button type="submit" class="register-btn" :disabled="loading">
+        <button type="submit" class="register-btn" :disabled="loading || Boolean(realtimeError)">
           <AppIcon v-if="!loading" name="userPlus" :size="16" />
           {{ loading ? 'Registrando...' : 'Crear cuenta' }}
         </button>
@@ -292,6 +329,64 @@ async function submit() {
 .footer-link:hover {
   color: #ec4899;
   text-decoration: underline;
+}
+
+[data-theme='sobrio'] .register-container {
+  background: linear-gradient(135deg, #12101e 0%, #1c1830 100%);
+}
+
+[data-theme='sobrio'] .register-card {
+  background: #1f2937;
+  border: 1px solid #374151;
+  box-shadow: 0 16px 40px rgba(2, 6, 23, 0.55);
+}
+
+[data-theme='sobrio'] .register-title,
+[data-theme='sobrio'] .form-label {
+  color: #f3f4f6;
+}
+
+[data-theme='sobrio'] .register-subtitle,
+[data-theme='sobrio'] .register-footer,
+[data-theme='sobrio'] .helper-text {
+  color: #cbd5e1;
+}
+
+[data-theme='sobrio'] .form-input {
+  background: #111827;
+  border-color: #334155;
+  color: #f9fafb;
+}
+
+[data-theme='sobrio'] .form-input::placeholder {
+  color: #94a3b8;
+}
+
+[data-theme='sobrio'] .form-input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
+}
+
+[data-theme='sobrio'] .toggle-password {
+  color: #93c5fd;
+}
+
+[data-theme='sobrio'] .toggle-password:hover {
+  color: #bfdbfe;
+}
+
+[data-theme='sobrio'] .error-message {
+  background: #3f1d1d;
+  border-color: #7f1d1d;
+  color: #fecaca;
+}
+
+[data-theme='sobrio'] .footer-link {
+  color: #93c5fd;
+}
+
+[data-theme='sobrio'] .footer-link:hover {
+  color: #bfdbfe;
 }
 
 @media (max-width: 480px) {

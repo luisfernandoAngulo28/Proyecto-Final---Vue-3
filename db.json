@@ -24,6 +24,11 @@
       "email": "demo@vuestyle.com",
       "password": "$2a$10$kKGufTGsNtONvaod2qYTje0HjLpbe9BjUBkOecxWyHd8ga/hsBrwO",
       "id": 5
+    },
+    {
+      "email": "fernando@gmail.com",
+      "password": "$2a$10$xnOVCM03aYRlXwphqz3rFeAO9BF0fzUKd/32V1kINPbbgw9WGjF5O",
+      "id": 6
     }
   ],
   "categories": [
@@ -826,8 +831,14 @@
     },
     {
       "name": "Nike Zapatillas Air Force 2 '07 para hombre",
-      "price": 624.5,
+      "price": 86,
       "categoryId": 1,
+      "brand": "Nike",
+      "description": "Acerca de este artículo\nZapatos de baloncesto\nEstilo retro\nAmortiguación",
+      "discount": 10,
+      "images": [
+        "https://m.media-amazon.com/images/I/71Ui4G-9BkL._AC_SY500_.jpg"
+      ],
       "id": 17
     },
     {

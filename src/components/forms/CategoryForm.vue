@@ -1,6 +1,7 @@
 <script setup>
-import { reactive, watch } from 'vue'
+import { computed, reactive, watch } from 'vue'
 import AppIcon from '../ui/AppIcon.vue'
+import { validateCategoryName } from '../../utils/validators'
 
 const props = defineProps({
   modelValue: {
@@ -22,6 +23,13 @@ const emit = defineEmits(['submit', 'reset'])
 const form = reactive({
   name: ''
 })
+
+const realtimeError = computed(() => {
+  if (!form.name) return ''
+  return validateCategoryName(form.name)
+})
+
+const visibleError = computed(() => props.validationError || realtimeError.value)
 
 watch(
   () => props.modelValue,
@@ -47,7 +55,7 @@ function handleReset() {
       <input v-model="form.name" placeholder="Ej: Lacteos" required />
     </label>
 
-    <p v-if="validationError" class="field-error">{{ validationError }}</p>
+    <p v-if="visibleError" class="field-error" role="alert">{{ visibleError }}</p>
 
     <div class="actions">
       <button type="submit">

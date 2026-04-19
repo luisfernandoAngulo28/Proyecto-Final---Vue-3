@@ -7,8 +7,8 @@ import { validateEmail, validatePassword } from '../utils/validators'
 
 const router = useRouter()
 const form = reactive({
-  email: 'demo@vuestyle.com',
-  password: 'Demo123'
+  email: '',
+  password: ''
 })
 const error = ref('')
 const loading = ref(false)
@@ -60,7 +60,7 @@ async function submit() {
             v-model="form.email"
             type="email"
             class="form-input"
-            placeholder="demo@vuestyle.com"
+            placeholder="tu@email.com"
             required
             autofocus
           />
@@ -94,13 +94,6 @@ async function submit() {
         <p v-if="error" class="error-message">
           <AppIcon name="detail" :size="14" /> {{ error }}
         </p>
-
-        <!-- Demo hint -->
-        <div class="demo-hint">
-          <p class="demo-title">Demo credenciales:</p>
-          <p class="demo-text">📧 demo@vuestyle.com</p>
-          <p class="demo-text">🔐 Demo123</p>
-        </div>
 
         <!-- Submit -->
         <button type="submit" class="login-btn" :disabled="loading">
@@ -248,26 +241,6 @@ async function submit() {
   gap: 0.4rem;
 }
 
-.demo-hint {
-  padding: 0.9rem;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  border-radius: 8px;
-  font-size: 0.75rem;
-}
-
-.demo-title {
-  margin: 0 0 0.3rem;
-  font-weight: 700;
-  color: #16a34a;
-}
-
-.demo-text {
-  margin: 0.2rem 0;
-  color: #4ade80;
-  font-family: 'Courier New', monospace;
-}
-
 .login-btn {
   display: flex;
   align-items: center;
@@ -311,6 +284,63 @@ async function submit() {
 .footer-link:hover {
   color: #ec4899;
   text-decoration: underline;
+}
+
+[data-theme='sobrio'] .login-container {
+  background: linear-gradient(135deg, #12101e 0%, #1c1830 100%);
+}
+
+[data-theme='sobrio'] .login-card {
+  background: #1f2937;
+  border: 1px solid #374151;
+  box-shadow: 0 16px 40px rgba(2, 6, 23, 0.55);
+}
+
+[data-theme='sobrio'] .login-title,
+[data-theme='sobrio'] .form-label {
+  color: #f3f4f6;
+}
+
+[data-theme='sobrio'] .login-subtitle,
+[data-theme='sobrio'] .login-footer {
+  color: #cbd5e1;
+}
+
+[data-theme='sobrio'] .form-input {
+  background: #111827;
+  border-color: #334155;
+  color: #f9fafb;
+}
+
+[data-theme='sobrio'] .form-input::placeholder {
+  color: #94a3b8;
+}
+
+[data-theme='sobrio'] .form-input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
+}
+
+[data-theme='sobrio'] .toggle-password {
+  color: #93c5fd;
+}
+
+[data-theme='sobrio'] .toggle-password:hover {
+  color: #bfdbfe;
+}
+
+[data-theme='sobrio'] .error-message {
+  background: #3f1d1d;
+  border-color: #7f1d1d;
+  color: #fecaca;
+}
+
+[data-theme='sobrio'] .footer-link {
+  color: #93c5fd;
+}
+
+[data-theme='sobrio'] .footer-link:hover {
+  color: #bfdbfe;
 }
 
 @media (max-width: 480px) {

@@ -12,6 +12,22 @@ export function validatePassword(password) {
   return ''
 }
 
+export function validatePasswordForRegister(password) {
+  const baseError = validatePassword(password)
+  if (baseError) return baseError
+
+  if (!/[A-Z]/.test(password)) return 'La contraseña debe incluir al menos una letra mayúscula.'
+  if (!/[0-9]/.test(password)) return 'La contraseña debe incluir al menos un número.'
+
+  return ''
+}
+
+export function validatePasswordConfirmation(password, confirmPassword) {
+  if (!confirmPassword) return 'Debes confirmar la contraseña.'
+  if (password !== confirmPassword) return 'Las contraseñas no coinciden.'
+  return ''
+}
+
 export function validateCategoryName(name) {
   if (!name || !name.trim()) return 'El nombre de la categoria es obligatorio.'
   if (name.trim().length < 3) return 'La categoria debe tener minimo 3 caracteres.'

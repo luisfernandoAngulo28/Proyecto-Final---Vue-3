@@ -1,16 +1,18 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import authService from './services/authService'
 import AppIcon from './components/ui/AppIcon.vue'
 import { useCart } from './composables/useCart'
 import { useSearch } from './composables/useSearch'
 
 const router = useRouter()
+const route = useRoute()
 const themeMode = ref('default')
+const mobileNavOpen = ref(false)
+const isAuthenticated = ref(authService.isAuthenticated())
+const currentUser = ref(authService.getUser())
 
-const isAuthenticated = computed(() => authService.isAuthenticated())
-const currentUser = computed(() => authService.getUser())
 const cart = useCart()
 const cartCount = computed(() => cart.itemCount.value)
 const { query: searchQuery } = useSearch()
@@ -27,12 +29,18 @@ function toggleTheme() {
   themeMode.value = themeMode.value === 'sobrio' ? 'default' : 'sobrio'
 }
 
+function refreshAuthState() {
+  isAuthenticated.value = authService.isAuthenticated()
+  currentUser.value = authService.getUser()
+}
+
 onMounted(() => {
   const savedTheme = localStorage.getItem('ui-theme')
   if (savedTheme === 'sobrio') {
     themeMode.value = 'sobrio'
   }
   applyTheme(themeMode.value)
+  refreshAuthState()
 })
 
 watch(themeMode, (value) => {
@@ -42,19 +50,36 @@ watch(themeMode, (value) => {
 
 function logout() {
   authService.logout()
+  refreshAuthState()
   router.push('/login')
 }
 
 function doSearch() {
   router.push('/store')
 }
+
+function toggleMobileNav() {
+  mobileNavOpen.value = !mobileNavOpen.value
+}
+
+function closeMobileNav() {
+  mobileNavOpen.value = false
+}
+
+watch(
+  () => route.fullPath,
+  () => {
+    closeMobileNav()
+    refreshAuthState()
+  }
+)
 </script>
 
 <template>
   <div class="app-shell">
     <!-- Info strip -->
     <div class="infobar">
-      <span>¿Necesitas ayuda? Llámanos: +591 777 000 123</span>
+      <span>¿Necesitas ayuda? Llámanos: +591 702 52 765</span>
       <div class="infobar-right">
         <button type="button" class="infobar-btn" @click="toggleTheme">
           <AppIcon name="palette" :size="13" />
@@ -110,17 +135,30 @@ function doSearch() {
 
     <!-- Secondary nav bar -->
     <nav class="shop-nav">
-      <div class="shop-nav-left">
-        <RouterLink v-if="isAuthenticated" to="/store" class="nav-link cat-nav-btn">
+      <button
+        v-if="isAuthenticated"
+        type="button"
+        class="nav-toggle"
+        :aria-expanded="mobileNavOpen"
+        aria-controls="primary-nav"
+        aria-label="Abrir o cerrar menú"
+        @click="toggleMobileNav"
+      >
+        <AppIcon :name="mobileNavOpen ? 'close' : 'menu'" :size="16" />
+        Menú
+      </button>
+
+      <div id="primary-nav" class="shop-nav-left" :class="{ 'is-open': mobileNavOpen }">
+        <RouterLink v-if="isAuthenticated" to="/store" class="nav-link cat-nav-btn" @click="closeMobileNav">
           <AppIcon name="tags" :size="14" />
           Catálogo
         </RouterLink>
-        <RouterLink v-if="isAuthenticated" to="/store" class="nav-link">Inicio</RouterLink>
-        <RouterLink v-if="isAuthenticated" to="/dashboard" class="nav-link">Analítica</RouterLink>
-        <RouterLink v-if="isAuthenticated" to="/products" class="nav-link">CRUD Productos</RouterLink>
-        <RouterLink v-if="isAuthenticated" to="/categories" class="nav-link">CRUD Categorías</RouterLink>
-        <RouterLink v-if="!isAuthenticated" to="/login" class="nav-link">Iniciar sesion</RouterLink>
-        <RouterLink v-if="!isAuthenticated" to="/register" class="nav-link">Registrarse</RouterLink>
+        <RouterLink v-if="isAuthenticated" to="/store" class="nav-link" @click="closeMobileNav">Inicio</RouterLink>
+        <RouterLink v-if="isAuthenticated" to="/dashboard" class="nav-link" @click="closeMobileNav">Analítica</RouterLink>
+        <RouterLink v-if="isAuthenticated" to="/products" class="nav-link" @click="closeMobileNav">CRUD Productos</RouterLink>
+        <RouterLink v-if="isAuthenticated" to="/categories" class="nav-link" @click="closeMobileNav">CRUD Categorías</RouterLink>
+        <RouterLink v-if="!isAuthenticated" to="/login" class="nav-link" @click="closeMobileNav">Iniciar sesion</RouterLink>
+        <RouterLink v-if="!isAuthenticated" to="/register" class="nav-link" @click="closeMobileNav">Registrarse</RouterLink>
       </div>
       <span class="nav-promo">
         <AppIcon name="save" :size="13" />

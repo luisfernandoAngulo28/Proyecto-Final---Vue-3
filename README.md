@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Diplomado** | Diplomado en Fullstack Developer — Back End y Front End |
-| **Módulo** | Módulo 5: Desarrollo Frontend con Vue.js y Vuex |
+| **Módulo** | Módulo 6: Desarrollo Frontend con Vue.js y Vuex |
 | **Docente** | Ing. Sergio Mijael Daza Mendoza |
 | **Estudiante** | Ing. Luis Fernando Angulo Heredia|
 
