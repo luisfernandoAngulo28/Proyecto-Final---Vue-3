@@ -1,4 +1,15 @@
-# Proyecto Final Vue 3
+# PROYECTO FINAL — E-Commerce con Vue.js
+
+---
+
+| | |
+|---|---|
+| **Diplomado** | Diplomado en Fullstack Developer — Back End y Front End |
+| **Módulo** | Módulo 5: Desarrollo Frontend con Vue.js y Vuex |
+| **Docente** | Ing. Sergio Mijael Daza Mendoza |
+| **Estudiante** | Ing. Angulo Heredia Luis Fernando |
+
+---
 
 Tema seleccionado: **E-Commerce (tienda online de calzado)**
 
