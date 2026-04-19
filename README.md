@@ -101,10 +101,12 @@ proyecto_final_vue3/
 
 | Ruta | Vista | Protegida |
 |---|---|---|
-| `/` | Catalogo (HomeView) | No |
-| `/login` | Login | No |
-| `/register` | Registro | No |
-| `/products/:id` | Detalle producto | No |
+| `/` | Redirige a `/store` | Si |
+| `/store` | Catalogo (HomeView) | Si |
+| `/login` | Login | No (solo invitados) |
+| `/register` | Registro | No (solo invitados) |
+| `/products/:id` | Detalle producto | Si |
+| `/checkout` | Checkout | Si |
 | `/dashboard` | Panel principal | Si |
 | `/products` | CRUD productos | Si |
 | `/categories` | CRUD categorias | Si |
